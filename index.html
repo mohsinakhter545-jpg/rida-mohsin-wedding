@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b23">
+  <meta name="description" content="An invitation to celebrate the wedding of Syeda Rida Batool Rizvi and Syed Mohsin Akhtar Zaidi.">
+  <title>Rida &amp; Mohsin — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --green: #102b23;
+      --green-deep: #091c17;
+      --green-soft: #1b4034;
+      --gold: #d7b76b;
+      --gold-light: #f0dda0;
+      --ivory: #f6f0df;
+      --muted: #c8c0aa;
+      --rose: #a55054;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ivory);
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(52, 89, 65, .34), transparent 40rem),
+        radial-gradient(ellipse at 100% 70%, rgba(130, 71, 50, .1), transparent 35rem),
+        var(--green-deep);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      opacity: .16;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .progress {
+      position: fixed;
+      z-index: 20;
+      inset: 0 auto auto 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--gold-light));
+      box-shadow: 0 0 14px rgba(240, 221, 160, .65);
+    }
+
+    .sound-toggle {
+      position: fixed;
+      z-index: 10;
+      top: 1.15rem;
+      right: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .7rem .95rem;
+      border: 1px solid rgba(215, 183, 107, .38);
+      border-radius: 999px;
+      background: rgba(9, 28, 23, .72);
+      color: var(--gold-light);
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: background .25s, border-color .25s, transform .25s;
+    }
+
+    .sound-toggle:hover { transform: translateY(-2px); border-color: var(--gold); background: rgba(27, 64, 52, .9); }
+    .sound-icon { font-size: .9rem; }
+
+    .ornament {
+      position: absolute;
+      width: min(94vw, 780px);
+      height: auto;
+      top: 50%;
+      left: 50%;
+      color: var(--gold);
+      opacity: .43;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      padding: 6rem 1.5rem 5rem;
+      isolation: isolate;
+      text-align: center;
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 1.2rem;
+      border: 1px solid rgba(215, 183, 107, .22);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner { width: min(100%, 850px); }
+
+    .bismillah {
+      margin: 0 0 1.6rem;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      animation: fade-up 1s both;
+    }
+
+    .invocation {
+      max-width: 650px;
+      margin: 0 auto 2.4rem;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.55;
+      animation: fade-up 1s .16s both;
+    }
+
+    .eyebrow, .section-kicker {
+      color: var(--gold);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow { margin: 0 0 1.25rem; animation: fade-up 1s .28s both; }
+
+    h1 {
+      margin: 0;
+      color: var(--ivory);
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 11vw, 7.3rem);
+      font-weight: 400;
+      line-height: .87;
+      letter-spacing: -.035em;
+      text-shadow: 0 5px 35px rgba(0, 0, 0, .28);
+      animation: fade-up 1s .38s both;
+    }
+
+    h1 span { display: block; }
+    h1 .ampersand {
+      display: block;
+      margin: .25rem 0 .1rem;
+      color: var(--gold);
+      font-size: .54em;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .family-names {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 2rem;
+      max-width: 680px;
+      margin: 2rem auto 0;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.6;
+      animation: fade-up 1s .5s both;
+    }
+
+    .family-names strong {
+      display: block;
+      margin-bottom: .2rem;
+      color: var(--gold-light);
+      font-weight: 400;
+      letter-spacing: .06em;
+    }
+
+    .hero-date {
+      margin: 2rem 0 .35rem;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 4vw, 2.15rem);
+      letter-spacing: .13em;
+      animation: fade-up 1s .6s both;
+    }
+
+    .hero-time {
+      margin: 0;
+      color: var(--muted);
+      font-size: .73rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      animation: fade-up 1s .7s both;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.8rem;
+      left: 50%;
+      color: var(--gold);
+      font-size: .63rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+      animation: bob 2.5s ease-in-out infinite;
+    }
+
+    .floating-decor {
+      position: absolute;
+      z-index: -1;
+      color: var(--gold);
+      opacity: .7;
+      pointer-events: none;
+      animation: drift 9s ease-in-out infinite;
+    }
+
+    .decor-one { top: 16%; left: 8%; font-size: 1.6rem; }
+    .decor-two { top: 28%; right: 9%; color: #b66c58; font-size: 1.4rem; animation-delay: -3s; }
+    .decor-three { right: 14%; bottom: 18%; font-size: 1rem; animation-delay: -5s; }
+    .decor-four { bottom: 22%; left: 12%; color: #b66c58; font-size: 1.2rem; animation-delay: -2s; }
+
+    section { position: relative; }
+
+    .events {
+      padding: 7rem 1.5rem 7.5rem;
+      background: linear-gradient(180deg, transparent, rgba(246, 240, 223, .025), transparent);
+    }
+
+    .section-heading {
+      margin: 0 auto 3.5rem;
+      text-align: center;
+    }
+
+    .section-heading .section-kicker { margin: 0 0 .65rem; }
+
+    h2 {
+      margin: 0;
+      color: var(--ivory);
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 7vw, 4.7rem);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .section-heading p:last-child {
+      max-width: 590px;
+      margin: 1rem auto 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      width: min(100%, 950px);
+      margin: 0 auto;
+    }
+
+    .event-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 315px;
+      padding: clamp(1.6rem, 4vw, 2.5rem);
+      border: 1px solid rgba(215, 183, 107, .28);
+      background:
+        linear-gradient(145deg, rgba(246, 240, 223, .07), rgba(246, 240, 223, .015)),
+        rgba(13, 37, 30, .65);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .14);
+      backdrop-filter: blur(8px);
+      transition: transform .4s, border-color .4s, box-shadow .4s;
+    }
+
+    .event-card::before {
+      position: absolute;
+      inset: .55rem;
+      border: 1px solid rgba(215, 183, 107, .13);
+      content: "";
+      pointer-events: none;
+    }
+
+    .event-card:hover { transform: translateY(-7px); border-color: rgba(215, 183, 107, .6); box-shadow: 0 24px 60px rgba(0, 0, 0, .26); }
+    .event-number { margin: 0 0 1.4rem; color: var(--gold); font-size: .65rem; letter-spacing: .25em; }
+    .event-card h3 { margin: 0 0 .75rem; color: var(--ivory); font-family: var(--serif); font-size: 2.45rem; font-weight: 400; }
+    .event-date { margin: 0 0 1.5rem; color: var(--gold-light); font-family: var(--serif); font-size: 1.35rem; }
+    .event-meta { display: grid; gap: .8rem; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+    .event-meta span { display: flex; gap: .7rem; }
+    .event-meta b { min-width: 4.2rem; color: var(--gold); font-size: .65rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; }
+    .venue-note { margin: 2rem auto 0; color: var(--muted); font-size: .8rem; line-height: 1.7; text-align: center; }
+
+    .countdown {
+      padding: 6.5rem 1.5rem 7rem;
+      text-align: center;
+    }
+
+    .countdown .section-heading { margin-bottom: 2.6rem; }
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(.55rem, 3vw, 1.8rem);
+      width: min(100%, 680px);
+      margin: 0 auto;
+    }
+
+    .time-unit {
+      padding: 1.35rem .5rem;
+      border-top: 1px solid rgba(215, 183, 107, .48);
+      border-bottom: 1px solid rgba(215, 183, 107, .2);
+    }
+
+    .time-value {
+      display: block;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 8vw, 4.3rem);
+      font-weight: 400;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label { display: block; margin-top: .65rem; color: var(--muted); font-size: .62rem; letter-spacing: .19em; text-transform: uppercase; }
+    .countdown-note { margin: 1.7rem 0 0; color: var(--muted); font-family: var(--serif); font-size: 1.2rem; font-style: italic; }
+
+    .secret {
+      padding: 7rem 1.5rem 8rem;
+      background: linear-gradient(180deg, transparent, rgba(246, 240, 223, .025), transparent);
+    }
+
+    .secret-wrap { width: min(100%, 800px); margin: 0 auto; }
+    .secret .section-heading { margin-bottom: 2.5rem; }
+    .key-card {
+      padding: clamp(1.35rem, 4vw, 2.5rem);
+      border: 1px solid rgba(215, 183, 107, .3);
+      background: rgba(16, 43, 35, .76);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, .2);
+    }
+
+    .clue { padding: 1.1rem 0; border-bottom: 1px solid rgba(215, 183, 107, .15); }
+    .clue:last-of-type { border-bottom: 0; }
+    .clue label { display: block; margin-bottom: .8rem; color: var(--ivory); font-family: var(--serif); font-size: 1.35rem; }
+    .clue label span { display: block; margin-bottom: .35rem; color: var(--gold); font-family: var(--sans); font-size: .63rem; letter-spacing: .18em; text-transform: uppercase; }
+    .key-row { display: flex; gap: .65rem; }
+    .key-row input {
+      min-width: 0;
+      flex: 1;
+      padding: .85rem 1rem;
+      border: 1px solid rgba(215, 183, 107, .32);
+      border-radius: 0;
+      outline: none;
+      background: rgba(7, 22, 18, .56);
+      color: var(--ivory);
+      font-size: .83rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .key-row input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(215, 183, 107, .1); }
+    .key-row input::placeholder { color: #a39b88; }
+    .key-row button {
+      min-width: 106px;
+      padding: .8rem 1rem;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--green-deep);
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .key-row button:hover { transform: translateY(-2px); background: var(--gold-light); }
+    .key-row button:disabled { border-color: rgba(215, 183, 107, .4); background: transparent; color: var(--gold-light); cursor: default; }
+    .key-status { min-height: 1.3rem; margin: .55rem 0 0; color: #d8968c; font-size: .72rem; }
+
+    .quote-reveal {
+      position: relative;
+      display: none;
+      margin: 1.4rem 0 0;
+      padding: 1.6rem 1.3rem;
+      border: 1px solid rgba(215, 183, 107, .5);
+      background: radial-gradient(ellipse at center, rgba(215, 183, 107, .12), transparent 75%);
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 4vw, 2.05rem);
+      line-height: 1.35;
+      text-align: center;
+    }
+    .quote-reveal.is-visible { display: block; animation: quote-glow .8s both; }
+    .quote-reveal small { display: block; margin-top: .8rem; color: var(--muted); font-family: var(--sans); font-size: .67rem; letter-spacing: .18em; text-transform: uppercase; }
+
+    footer {
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 1.5rem 3rem;
+      border-top: 1px solid rgba(215, 183, 107, .2);
+      text-align: center;
+    }
+    footer::before {
+      position: absolute;
+      top: -115px;
+      left: 50%;
+      width: 270px;
+      height: 230px;
+      border: 1px solid rgba(215, 183, 107, .13);
+      border-radius: 50%;
+      content: "";
+      transform: translateX(-50%);
+    }
+    .footer-heart { color: var(--rose); font-size: 1.2rem; animation: heartbeat 2.3s ease-in-out infinite; }
+    .footer-message { width: min(100%, 680px); margin: 1rem auto 1.2rem; color: var(--ivory); font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.35; }
+    .footer-signoff { margin: 0; color: var(--gold); font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; }
+    .footer-credit { margin: 4rem 0 0; color: rgba(200, 192, 170, .55); font-size: .62rem; letter-spacing: .14em; }
+
+    .petal {
+      position: fixed;
+      z-index: 5;
+      top: -2rem;
+      width: 10px;
+      height: 15px;
+      border-radius: 80% 10% 70% 20%;
+      background: linear-gradient(145deg, #d39a78, #9f4f4d);
+      opacity: .64;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+    .reveal.is-in { opacity: 1; transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @keyframes fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bob { 0%, 100% { opacity: .5; transform: translate(-50%, 0); } 50% { opacity: 1; transform: translate(-50%, -6px); } }
+    @keyframes drift { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0); } 50% { transform: translate3d(9px, -18px, 0) rotate(12deg); } }
+    @keyframes heartbeat { 0%, 100% { transform: scale(1); } 18% { transform: scale(1.2); } 32% { transform: scale(1); } 46% { transform: scale(1.12); } }
+    @keyframes quote-glow { from { opacity: 0; transform: scale(.94); box-shadow: 0 0 0 rgba(215, 183, 107, 0); } to { opacity: 1; transform: scale(1); box-shadow: 0 0 42px rgba(215, 183, 107, .16); } }
+    @keyframes fall { to { transform: translate3d(var(--sway), 110vh, 0) rotate(540deg); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 6.5rem 1.2rem 5rem; }
+      .hero::after { inset: .7rem; }
+      .family-names { gap: .8rem; font-size: .71rem; }
+      .events, .secret { padding: 5.5rem 1.1rem; }
+      .event-grid { grid-template-columns: 1fr; max-width: 480px; }
+      .event-card { min-height: auto; }
+      .countdown { padding: 5.5rem 1.1rem; }
+      .time-unit { padding: 1rem .15rem; }
+      .time-label { font-size: .54rem; letter-spacing: .12em; }
+      .key-row { flex-wrap: wrap; }
+      .key-row button { min-width: 100%; }
+      .sound-toggle { top: .8rem; right: .8rem; padding: .6rem .75rem; }
+    }
+
+    @media (max-width: 390px) {
+      .family-names { grid-template-columns: 1fr; gap: .45rem; }
+      .family-names p { margin: 0; }
+      .family-names strong { display: inline; }
+      .decor-one { left: 4%; }
+      .decor-two { right: 4%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="scroll-progress" aria-hidden="true"></div>
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn ambient sound on">
+    <span class="sound-icon" aria-hidden="true">♫</span><span id="sound-label">Sound off</span>
+  </button>
+
+  <main>
+    <section class="hero" aria-labelledby="couple-names">
+      <svg class="ornament" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+        <circle cx="400" cy="400" r="345" stroke="currentColor" stroke-width="1"/>
+        <circle cx="400" cy="400" r="329" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 8"/>
+        <path d="M400 48c40 72 40 122 0 174-40-52-40-102 0-174Zm0 704c-40-72-40-122 0-174 40 52 40 102 0 174ZM48 400c72-40 122-40 174 0-52 40-102 40-174 0Zm704 0c-72 40-122 40-174 0 52-40 102-40 174 0Z" stroke="currentColor" stroke-width="1"/>
+        <path d="M153 153c84 20 126 62 146 146-84-20-126-62-146-146Zm494 494c-84-20-126-62-146-146 84 20 126 62 146 146ZM647 153c-20 84-62 126-146 146 20-84 62-126 146-146ZM153 647c20-84 62-126 146-146-20 84-62 126-146 146Z" stroke="currentColor" stroke-width="1"/>
+        <path d="M400 235c36 40 36 80 0 120-36-40-36-80 0-120Zm0 330c-36-40-36-80 0-120 36 40 36 80 0 120Zm-165-165c40-36 80-36 120 0-40 36-80 36-120 0Zm330 0c-40 36-80 36-120 0 40-36 80-36 120 0Z" stroke="currentColor" stroke-width="1"/>
+        <circle cx="400" cy="400" r="6" fill="currentColor"/>
+      </svg>
+      <span class="floating-decor decor-one" aria-hidden="true">✿</span>
+      <span class="floating-decor decor-two" aria-hidden="true">✧</span>
+      <span class="floating-decor decor-three" aria-hidden="true">✦</span>
+      <span class="floating-decor decor-four" aria-hidden="true">❀</span>
+      <div class="hero-inner">
+        <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="invocation">All praise belongs to Allah, the Lord of all worlds. With the blessings of Prophet Muhammad and his Ahl al-Bayt, may this union be filled with love, mercy, and lifelong companionship.</p>
+        <p class="eyebrow">Wedding Ceremony</p>
+        <h1 id="couple-names"><span>Rida</span><span class="ampersand">&amp;</span><span>Mohsin</span></h1>
+        <div class="family-names">
+          <p><strong>Bride</strong>Syeda Rida Batool Rizvi<br>D/o Syed Gohar Abbas Rizvi</p>
+          <p><strong>Groom</strong>Syed Mohsin Akhtar Zaidi<br>S/o Late Syed Jamshaid Akhtar Zaidi</p>
+        </div>
+        <p class="hero-date">20 · January · 2027</p>
+        <p class="hero-time">Eight o’clock in the evening · Karachi</p>
+      </div>
+      <span class="scroll-cue" aria-hidden="true">Scroll to explore&nbsp; ↓</span>
+    </section>
+
+    <section class="events" id="events" aria-labelledby="events-title">
+      <header class="section-heading reveal">
+        <p class="section-kicker">With joy in our hearts</p>
+        <h2 id="events-title">The Celebrations</h2>
+        <p>We cordially invite you to join us in celebrating the beginning of our forever.</p>
+      </header>
+      <div class="event-grid">
+        <article class="event-card reveal">
+          <p class="event-number">EVENT 01</p>
+          <h3>Nikah</h3>
+          <p class="event-date">17 January 2027</p>
+          <div class="event-meta">
+            <span><b>Time</b>2:00 PM</span>
+            <span><b>Venue</b>IRC Imam Bargah</span>
+          </div>
+        </article>
+        <article class="event-card reveal">
+          <p class="event-number">EVENT 02</p>
+          <h3>Wedding Ceremony</h3>
+          <p class="event-date">20 January 2027</p>
+          <div class="event-meta">
+            <span><b>Time</b>8:00 PM</span>
+            <span><b>Venue</b>Infinity Banquet, Gulistan-e-Johar, Karachi</span>
+          </div>
+        </article>
+      </div>
+      <p class="venue-note reveal">Near Continental Bakery · Karachi</p>
+    </section>
+
+    <section class="countdown" aria-labelledby="countdown-title">
+      <header class="section-heading reveal">
+        <p class="section-kicker">The day is drawing near</p>
+        <h2 id="countdown-title">Until We Say “I Do”</h2>
+      </header>
+      <div class="timer reveal" role="timer" aria-label="Countdown to the wedding ceremony">
+        <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-label">Days</span></div>
+        <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-label">Hours</span></div>
+        <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">Minutes</span></div>
+        <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-label">Seconds</span></div>
+      </div>
+      <p class="countdown-note reveal" id="countdown-note">A lifetime of love, one beautiful moment away.</p>
+    </section>
+
+    <section class="secret" aria-labelledby="secret-title">
+      <div class="secret-wrap">
+        <header class="section-heading reveal">
+          <p class="section-kicker">A little keepsake for you</p>
+          <h2 id="secret-title">Unlock a Blessing</h2>
+          <p>Two little clues, two keys. Enter each answer to reveal a message from our hearts.</p>
+        </header>
+        <div class="key-card reveal">
+          <form id="key-form" novalidate>
+            <div class="clue">
+              <label for="key-one"><span>Clue one</span>What is the sacred promise that begins our journey?</label>
+              <div class="key-row">
+                <input id="key-one" name="key-one" type="text" autocomplete="off" placeholder="Enter the key" aria-describedby="status-one">
+                <button type="submit" data-key="one">Unlock</button>
+              </div>
+              <p class="key-status" id="status-one" aria-live="polite"></p>
+            </div>
+            <div class="clue">
+              <label for="key-two"><span>Clue two</span>What are we promising to carry into forever?</label>
+              <div class="key-row">
+                <input id="key-two" name="key-two" type="text" autocomplete="off" placeholder="Enter the key" aria-describedby="status-two">
+                <button type="submit" data-key="two">Unlock</button>
+              </div>
+              <p class="key-status" id="status-two" aria-live="polite"></p>
+            </div>
+          </form>
+          <blockquote class="quote-reveal" id="quote-reveal" aria-live="polite">
+            May Allah bless our union with love, mercy, and a lifetime of beautiful tomorrows.
+            <small>With love, Rida &amp; Mohsin</small>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="footer-heart" aria-hidden="true">♥</span>
+    <p class="footer-message">“We are beyond grateful to have you as part of our special day. Your presence turns this celebration into a lifelong memory. Bless us as we begin our forever together!”</p>
+    <p class="footer-signoff">With love · Rida &amp; Mohsin</p>
+    <p class="footer-credit">20 JANUARY 2027 · KARACHI</p>
+  </footer>
+
+  <script>
+    (() => {
+      const weddingDate = new Date("2027-01-20T20:00:00+05:00");
+      const dateParts = [
+        ["days", 86400000],
+        ["hours", 3600000],
+        ["minutes", 60000],
+        ["seconds", 1000]
+      ];
+      const countdownNote = document.getElementById("countdown-note");
+
+      function updateCountdown() {
+        const remaining = weddingDate.getTime() - Date.now();
+        if (remaining <= 0) {
+          dateParts.forEach(([id]) => { document.getElementById(id).textContent = id === "days" ? "000" : "00"; });
+          countdownNote.textContent = "Today is the day — let the celebrations begin!";
+          return;
+        }
+        let value = remaining;
+        dateParts.forEach(([id, unit], index) => {
+          const amount = Math.floor(value / unit);
+          value %= unit;
+          document.getElementById(id).textContent = index === 0 ? String(amount).padStart(3, "0") : String(amount).padStart(2, "0");
+        });
+      }
+
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+      const progress = document.getElementById("scroll-progress");
+      function updateProgress() {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${total > 0 ? (window.scrollY / total) * 100 : 0}%`;
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      const keys = { one: "nikah", two: "love" };
+      const unlocked = new Set();
+      const keyForm = document.getElementById("key-form");
+      const quote = document.getElementById("quote-reveal");
+      keyForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const button = event.submitter;
+        if (!button) return;
+        const id = button.dataset.key;
+        const input = document.getElementById(`key-${id}`);
+        const status = document.getElementById(`status-${id}`);
+        const correct = input.value.trim().toLocaleLowerCase() === keys[id];
+        if (!correct) {
+          status.textContent = "Not quite — take another guess.";
+          input.setAttribute("aria-invalid", "true");
+          input.focus();
+          return;
+        }
+        status.textContent = "A beautiful answer.";
+        input.removeAttribute("aria-invalid");
+        input.disabled = true;
+        button.disabled = true;
+        button.textContent = "Unlocked";
+        unlocked.add(id);
+        if (unlocked.size === 2) {
+          quote.classList.add("is-visible");
+          quote.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          burstPetals(24);
+        }
+      });
+
+      function burstPetals(count) {
+        for (let index = 0; index < count; index += 1) {
+          const petal = document.createElement("span");
+          petal.className = "petal";
+          petal.setAttribute("aria-hidden", "true");
+          petal.style.left = `${Math.random() * 100}vw`;
+          petal.style.animationDuration = `${3.2 + Math.random() * 3}s`;
+          petal.style.animationDelay = `${Math.random() * 1.2}s`;
+          petal.style.setProperty("--sway", `${Math.random() * 180 - 90}px`);
+          document.body.appendChild(petal);
+          window.setTimeout(() => petal.remove(), 8000);
+        }
+      }
+
+      const soundToggle = document.getElementById("sound-toggle");
+      const soundLabel = document.getElementById("sound-label");
+      let audioContext;
+      let oscillators = [];
+      let masterGain;
+      soundToggle.addEventListener("click", () => {
+        const isOn = soundToggle.getAttribute("aria-pressed") === "true";
+        if (isOn) {
+          if (masterGain && audioContext) {
+            masterGain.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+            window.setTimeout(() => {
+              oscillators.forEach(oscillator => oscillator.stop());
+              oscillators = [];
+              audioContext.close();
+              audioContext = undefined;
+              masterGain = undefined;
+            }, 900);
+          }
+          soundToggle.setAttribute("aria-pressed", "false");
+          soundToggle.setAttribute("aria-label", "Turn ambient sound on");
+          soundLabel.textContent = "Sound off";
+          return;
+        }
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          soundLabel.textContent = "Sound unavailable";
+          return;
+        }
+        audioContext = new AudioContextClass();
+        masterGain = audioContext.createGain();
+        masterGain.gain.setValueAtTime(0, audioContext.currentTime);
+        masterGain.gain.linearRampToValueAtTime(.018, audioContext.currentTime + 1.5);
+        masterGain.connect(audioContext.destination);
+        [174.61, 261.63, 349.23].forEach((frequency, index) => {
+          const oscillator = audioContext.createOscillator();
+          const voice = audioContext.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency;
+          voice.gain.value = index === 0 ? .6 : .24;
+          oscillator.connect(voice);
+          voice.connect(masterGain);
+          oscillator.start();
+          oscillators.push(oscillator);
+        });
+        soundToggle.setAttribute("aria-pressed", "true");
+        soundToggle.setAttribute("aria-label", "Turn ambient sound off");
+        soundLabel.textContent = "Sound on";
+      });
+    })();
+  </script>
+</body>
+</html>
